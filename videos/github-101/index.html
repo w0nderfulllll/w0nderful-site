@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub 入门课 · w0nderful</title>
+<style>
+:root{color-scheme:dark;--mint:#80edd2;--muted:#a1adbf;--line:#27313d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 26% -14%,#122731 0,transparent 46%),#090d13;color:#f4f7fb;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh}
+a{color:var(--muted);text-decoration:none}a:hover{color:var(--mint)}
+button,input,select{font:inherit;color:inherit;background:none;border:none}
+button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+main{width:93%;max-width:1580px;margin:auto;padding:clamp(20px,4.5vh,55px) 0 32px}
+header,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{margin:0 0 24px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.1vw,34px);letter-spacing:-.03em;line-height:1.35}h1 span{font-weight:400;color:#acbace;font-size:.74em;margin-left:16px}
+svg{color:var(--mint);display:block} .brand{gap:14px;justify-content:start}
+.info,footer{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(306px,24vw,370px);gap:clamp(18px,2vw,40px);align-items:start}
+video{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;border-radius:18px;background:#060a0e;box-shadow:0 0 0 1px #2a3643,0 18px 44px #0003}
+.row{margin-top:21px}
+.row h2{font-size:19px;letter-spacing:-.02em;line-height:1.4}
+.num,time,.order{font:14px/1.5 Consolas,monospace;color:var(--mint);font-variant-numeric:tabular-nums}
+.num{margin-right:12px;font-size:16px}time{color:var(--muted);font-size:13px}
+.tools{display:flex;gap:7px;flex-shrink:0}
+.tools>*{border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px;background:#141c26}
+.tools button:hover,.tools select:hover{background:#213040}
+#note{margin:10px 0 0;max-width:48em;font-size:15px;color:#b6c4d3}
+aside{border-radius:18px;border:1px solid #29333f;background:#101721;padding:16px 12px 12px}
+aside h2{font-size:16px;line-height:1.5}
+aside>.flex{margin:0 8px 13px}
+#q{background:#090f17;border:1px solid var(--line);border-radius:10px;width:calc(100% - 8px);display:block;padding:8px 12px;margin:0 4px 10px;font-size:14px}#q::placeholder{color:#92a0b4}
+#list{overflow:auto;max-height:clamp(432px,35.5vw,580px);scrollbar-width:thin;scrollbar-color:#314352 transparent}
+#list button{display:grid;grid-template-columns:23px auto 43px;align-items:center;text-align:left;width:100%;gap:10px;line-height:1.5;min-height:clamp(43px,3.5vw,57px);padding:10px 11px;border-radius:10px;font-size:15px}
+#list button:hover{background:#202b38}
+#list button[aria-current=true]{background:#183635;color:var(--mint)}
+#list button[aria-current=true] span,#list button[aria-current=true] time{color:var(--mint)}
+.order{color:#8191a7}
+#list time{text-align:right}
+#list p{padding:16px;color:var(--muted)}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer .flex{gap:20px;flex-wrap:wrap}
+@media(max-width:1040px){.row{flex-wrap:wrap}.grid{grid-template-columns:minmax(0,1fr) 300px}h1 span{display:block;margin:4px 0 0}.tools>*{font-size:13px}#list button{font-size:14px}}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr)}.info{font-size:13px}header>.info{display:none}aside{margin-top:2px}video{border-radius:12px}main{width:92%}footer{font-size:13px}.tools>*{padding:6px 10px}#note{font-size:14px}#list{max-height:500px}}
+.site-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(20px,3vh,36px);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.home,.return{display:inline-flex;align-items:center;gap:10px}
+.home{font-size:21px;font-weight:700;letter-spacing:-.05em;color:white}
+.return{font-size:14px;color:var(--mint)}
+.home svg{width:32px;height:24px}
+#note:empty{display:none}
+#err{margin:12px 0;color:#ffcb98}
+@media(min-width:851px){main{padding-top:22px}}
+</style>
+<main>
+<div class="site-nav">
+ <a class="home" href="../../"><svg viewBox="0 0 40 30" fill="currentColor" aria-hidden="true"><path d="M0 4h9l4 14 5-11h6l3 11 5-16h8l-9 26h-8l-3-10-5 10H7z"/></svg>w0nderful</a>
+ <a class="return" href="../../#videos">← 返回视频</a>
+</div>
+<header><div class="flex brand"><svg width="36" height="42" viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="2.7"><path d="M9 12v18m0-4 17-8v-4"/><circle cx="9" cy="7" r="5"/><circle cx="26" cy="9" r="5"/><circle cx="9" cy="34" r="5"/></svg><h1>GitHub 入门课<span>从游戏存档到发布网站</span></h1></div><div class="info">普通话　·　中文字幕　·　10:00</div></header>
+<div class="grid">
+<section>
+<video controls playsinline preload="metadata" src="github-101.mp4" poster="cover.jpg" aria-label="GitHub 入门视频"></video><p id="err" role="status" hidden></p>
+<div class="row flex"><h2><span id="no" class="num"></span><span id="which"></span></h2>
+<div class="tools"><button id="back">退回 10 秒</button><button id="replay">重看本章</button><select id="speed" aria-label="播放速度"><option value=".8">0.8 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option><option value="2">2 倍</option></select></div></div>
+<p id="note"></p>
+</section>
+<aside><div class="flex"><h2 id="label">章节目录</h2><span class="info" id="counter"></span></div>
+<input type="search" id="q" aria-label="搜索讲解" placeholder="搜讲解，如 旧版本、Push、分支" autocomplete="off"><nav id="list" aria-label="跳转视频位置"></nav></aside>
+</div>
+<footer><div class="flex"><a href="github-101.mp4">单独播放 MP4</a><a href="github-101.zh.srt" download>保存字幕</a></div><div class="flex"><span>课后阅读</span><a target="_blank" rel="noreferrer" href="https://docs.github.com/zh/get-started/start-your-journey/hello-world">GitHub 入门练习 ↗</a><a target="_blank" rel="noreferrer" href="https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages ↗</a></div></footer>
+</main>
+<script>
+const chapters=[[0.0,"游戏改坏了怎么办"],[39.279,"Git 与 GitHub"],[94.907,"看懂个人主页"],[134.143,"仓库与权限"],[231.64,"寻找和获取项目"],[292.656,"完整更新流程"],[391.982,"分支与协作"],[451.09,"记录和跟踪问题"],[492.149,"版本与发行"],[554.682,"发布网站与求职展示"]],subs=[[2.0,"还记得你做的那款大球吃小球的游戏吗？",6.705],[6.705,"有一次，你把大球的移动速度调慢了。",11.123],[11.123,"结果一试玩，发现大球再也追不上小球了。",16.142],[16.142,"这时候，怎么找回改动前的那一版呢？",21.157],[21.157,"今天，我们就从这个问题，认识 GitHub。",25.892],[25.892,"跟着你的两个网站，走一遍更新流程。",30.354],[30.354,"换到另一台电脑，又该怎么接着做呢？",34.881],[34.881,"我们从最熟悉的保存文件开始。",39.279],[39.279,"假设你把速度从八改成五，按下保存。",44.178],[44.178,"文件更新了，可旧数值也被覆盖了。",48.551],[48.551,"如果想记住重要的改动，可以用 Git。",52.832],[52.832,"它能在本地，给项目保存一系列快照。",57.879],[57.879,"用 Git 保存的这次快照，叫做提交。",62.36],[62.36,"每次提交都有编号，你也可以写一句说明。",67.195],[67.195,"比如，降低大球速度，方便玩家转向。",72.12],[72.12,"以后，按说明就能找到这次改动。",76.79],[76.79,"Git 在你的电脑上，就能记录版本。",80.974],[80.974,"GitHub 让你把这些版本放到网上。",85.198],[85.198,"两者之间，有个重要的动作叫推送。",89.437],[89.437,"我们先逛逛你的主页，再来演示怎么推送。",94.907],[94.907,"现在，打开你的 GitHub 个人主页。",99.121],[99.121,"左边是账号信息，右边是公开的作品。",104.015],[104.015,"想了解他的作品，可以先看这块项目区。",108.624],[108.624,"你还可以把最满意的作品，置顶在这里。",113.434],[113.434,"往下滚，这片绿色的格子就是贡献图。",118.549],[118.549,"一格代表一天，下方的图例表示贡献多少。",124.045],[124.045,"提交代码、报告问题，都可能留下记录。",128.984],[128.984,"想判断项目做得怎么样，还得点进去看。",134.143],[134.143,"关注一个开发者，可以留意他的动态。",138.521],[138.521,"想找自己的项目，点上方的仓库列表。",143.236],[143.236,"一个仓库，就像带着历史记录的文件夹。",148.109],[148.109,"我们先打开存放个人网站的那个仓库。",153.079],[153.079,"仓库名旁边的这个词，表示公开可见。",157.813],[157.813,"别人能看网页代码，也能下载一份。",162.038],[162.038,"有读取权限，不一定有修改权限。",166.232],[166.232,"还在开发的游戏，你放在了私有仓库。",171.054],[171.054,"现在看文件列表。首页是哪个文件呢？",176.709],[176.709,"文件名是 index，后缀是 HTML。",182.126],[182.126,"点进去，能看到组成网页的代码。",186.365],[186.365,"想看真正的网页，就要打开发布的网址。",191.425],[191.425,"来到别人的项目，建议先找项目说明。",195.981],[195.981,"它通常会显示在文件列表下方。",200.22],[200.22,"试着从介绍里，找出这三个问题的答案。",204.905],[204.905,"它能做什么？怎么运行？遇到问题怎么求助？",211.416],[211.416,"想把别人的代码，用到自己的游戏里吗？",215.883],[215.883,"在复制代码之前，先看看项目的许可证。",221.034],[221.034,"公开能看到，不代表可以随意再发布。",225.71],[225.71,"先读使用条件，不确定就问项目作者。",231.64],[231.64,"想找像素画工具？试试顶部的搜索框。",236.927],[236.927,"输入英文关键词，选择仓库这一类结果。",242.261],[242.261,"看到喜欢的项目，可以点星标收藏。",246.47],[246.47,"还想接收项目通知？点开旁边的铃铛。",252.029],[252.029,"只想看一看代码，点开绿色的 Code 按钮。",256.853],[256.853,"选择下载压缩包，得到当前版本的文件。",262.097],[262.097,"想在自己账号下改，可以点右上角的派生按钮。",267.866],[267.866,"这样你就有了独立的副本，方便做实验。",273.032],[273.032,"那换到美国的电脑，应该怎么做呢？",277.4],[277.4,"第一次下载项目，可以用克隆命令。",281.827],[281.827,"它把文件和之前的版本记录一起带过来。",286.721],[286.721,"还会记住，之后要跟哪个远程仓库同步。",292.656],[292.656,"现在，你想在个人网站加一个游戏入口。",297.584],[297.584,"改完首页，先在浏览器里试着点一下。",302.17],[302.17,"再用 Git 的状态命令，看哪些文件变了。",307.124],[307.124,"再打开差异对比，看看具体改了哪几行。",312.579],[312.579,"下一步，选出这次要提交的文件。",317.085],[317.085,"就像打包行李，先把要带的放进箱子。",321.607],[321.607,"这次只选首页，不要把密码提交进去。",326.174],[326.174,"放进暂存区以后，再检查一遍清单。",331.182],[331.182,"清单没问题，就可以创建本地提交。",335.911],[335.911,"说明里写清楚，首页增加游戏入口。",340.77],[340.77,"这时合上电脑，朋友能看到新按钮吗？",346.081],[346.081,"还不能，这个提交目前只在你电脑里。",351.266],[351.266,"执行推送命令，远程仓库就会收到更新。",356.807],[356.807,"现在回到网页，点进提交记录看一看。",361.737],[361.737,"最上面这条，正是新增入口的提交说明。",366.889],[366.889,"点开这次提交，还能检查每一个细节。",372.032],[372.032,"换台电脑，已经克隆过项目，该怎么办？",377.025],[377.025,"先检查一下，有没有还没提交的改动。",381.899],[381.899,"如果工作区干净，就可以拉取远程更新。",387.046],[387.046,"这样就能接着上次的进度往下做了。",391.982],[391.982,"要是两台电脑都改了同一行呢？",396.111],[396.111,"如果无法自动合并，就会出现冲突提示。",401.02],[401.02,"先保留两边的内容，再决定采用哪一版。",405.795],[405.795,"没看清差异之前，别急着强制推送。",410.682],[410.682,"想试试给游戏加入分裂技能，又怕改坏？",415.928],[415.928,"可以从主分支，开出一条实验分支。",420.212],[420.212,"这就像从同一个游戏存档，走出了两条路。",425.016],[425.016,"你可以尝试新玩法，主线依旧保持原样。",430.055],[430.055,"实验成功后，先把新分支推到网上。",434.641],[434.641,"接着发起拉取请求，向主分支提议合并。",439.947],[439.947,"同伴可以查看差异，留言，提出修改意见。",445.242],[445.242,"测试通过，再点合并，把改动带回主线。",451.09],[451.09,"还记得新生成的小球，突然出现在眼前吗？",456.35],[456.35,"你可以在这里开一条工单，把问题记下来。",461.275],[461.275,"先写清楚怎么触发，实际看到了什么。",465.954],[465.954,"再描述你希望的效果，比如在视野外刷新。",471.498],[471.498,"问题多了，用项目看板安排先后顺序。",476.471],[476.471,"把卡片从待办，移到进行中，再到已完成。",482.044],[482.044,"开放式的玩法建议，可以放在讨论区。",486.581],[486.581,"常用的操作手册，可以整理到项目维基里。",492.149],[492.149,"再来看看你之前问过的，怎么找旧版本。",497.29],[497.29,"每次提交都有编号，但一长串字符很难记。",502.63],[502.63,"你可以给重要的提交，贴上好记的标签。",507.227],[507.227,"比如，你把网站的第一个版本，标记在了这里。",512.745],[512.745,"在标签列表里，点开你想回看的初版。",517.535],[517.535,"点开当时的首页文件，就能查看旧版代码。",522.991],[522.991,"要看网页效果，下载这个版本的压缩包。",528.056],[528.056,"对你这两个网站，解压后双击首页文件就行。",533.968],[533.968,"将来，怎么把做好的游戏交给朋友试玩呢？",539.332],[539.332,"你可以单独建个公开仓库，用来发布游戏。",544.275],[544.275,"写清更新说明，再附上打包好的游戏。",549.046],[549.046,"玩家选对应系统的安装包，就不用下载源码。",554.682],[554.682,"网站又是怎样上线的？靠的是网页托管服务。",560.471],[560.471,"这两个站点，都选择从主分支发布。",565.228],[565.228,"推送以后，打开工作流页面，查看部署进度。",570.965],[570.965,"等到出现绿色对勾，再到网址检查效果。",576.659],[576.659,"准备申请实习时，试着站在招聘方的角度。",581.972],[581.972,"打开你的主页，能看懂你做了什么吗？",586.49],[586.49,"挑一个代表作，写清你的贡献，附上演示。",591.662],[591.662,"现在轮到你了，试着找到网站的第一个版本吧。",598.0]];
+const $=s=>document.querySelector(s),v=$('video'),nav=$('#list'),search=$('#q');
+const en=new URLSearchParams(location.search).get('lang')==='en';
+const home=location.protocol==='file:'?'../../index.html':'../../';
+$('.home').href=home+(en?'?lang=en':'');
+$('.return').href=$('.home').href+'#videos';
+if(en){
+ document.documentElement.lang='en';
+ document.title='GitHub 101 · w0nderful';
+ $('.return').textContent='← Back to videos';
+ $('h1').innerHTML='GitHub 101<span>From game saves to a live website</span>';
+ $('header .info').textContent='Mandarin · Chinese captions · 10:00';
+ v.ariaLabel='GitHub 101 in Mandarin';
+ $('#back').textContent='Back 10s';
+ $('#replay').textContent='Replay chapter';
+ $('#speed').ariaLabel='Playback speed';
+ for(const opt of $('#speed').options)opt.textContent=Number(opt.value)+'×';
+ search.ariaLabel='Search video';
+ search.placeholder='Search for Push, Issues, Tags…';
+ nav.ariaLabel='Jump to a chapter or line';
+ const labels=['Open MP4','Save captions','Resources','GitHub exercise ↗','GitHub Pages ↗'];
+ document.querySelectorAll('footer a, footer span').forEach((a,i)=>{a.textContent=labels[i];if(i>2)a.href=a.href.replace('/zh/','/en/')});
+ const names=['Finding an earlier version','Git and GitHub','Your profile','Repositories and access','Exploring projects','Making an update','Branches and reviews','Tracking issues','Tags and releases','Publishing your work'];
+ chapters.forEach((c,i)=>c[1]=names[i])
+}
+const tips=en?[
+ 'Changing a speed setting made the game too hard. How can you return to the version that worked?',
+ 'Save your files, commit a snapshot locally, then push it to the remote repository.',
+ 'Explore your public repositories from the perspective of someone visiting your profile.',
+ 'Read the README and check the license before using someone else’s work.',
+ 'A ZIP file is useful for browsing. Clone the repository to keep working on another computer.',
+ 'Follow the addition of a website link from the first edit to a push and a pull on a second computer.',
+ 'Try a new game mechanic on a separate branch, then review it in a pull request.',
+ 'Use an issue to describe what you tried, what happened and what you expected.',
+ 'Open Tags, find v0.1.0, download the ZIP and open index.html to compare the original navigation.',
+ 'Check the deployment in Actions, visit the site and make your contribution clear to visitors.'
+]:[
+'假如调慢了大球的速度，试玩后发现追不上小球，怎样找到改动前的版本？',
+'保存文件会更新工作区。提交（Commit）会在本地记录一个版本，推送（Push）才把它发到远程仓库。',
+'在个人主页找到你的两个公开项目，再点进去看看访客能读到哪些信息。',
+'进入仓库后，先找项目说明 README，再看许可证 LICENSE。公开可见并不代表允许随意分发。',
+'下载 ZIP 适合快速查看。要换一台电脑继续开发，第一次用 Clone 克隆项目。',
+'用个人网站的游戏入口练习一次更新。检查改动、选择文件、提交、推送，最后在另一台电脑拉取更新。',
+'想试分裂技能时，先在新分支实验。通过 Pull Request 查看差异，测试满意后再合并。',
+'用 Issue 记录小球出现位置异常的复现步骤、实际结果和预期结果，再用项目看板跟踪进度。',
+'打开个人网站仓库的 Tags，找到 v0.1.0。下载并解压后，双击 index.html，对照今天的导航栏。',
+'在 Actions 中确认网站部署成功，再打开域名检查。准备投实习时，写清楚你做了什么，并附上可体验的作品。'
+];
+const terms={0:'游戏 存档',10:'git',12:'commit 提交',17:'github',18:'push 推送',20:'profile overview 主页',23:'pinned',24:'contributions',28:'follow',29:'repositories',30:'repository',31:'yangjingtian.com',32:'public',35:'private',37:'index.html',40:'readme.md',45:'license',48:'search',50:'star',51:'watch',53:'download zip',54:'fork',56:'换电脑 同步',57:'git clone',60:'互跳 互联',61:'w0nderful.com',62:'git status',63:'git diff',64:'git add 暂存区',67:'git diff --staged',68:'git commit',72:'git push',73:'commits',74:'74ee8ca',78:'git pull --ff-only',81:'conflict',85:'branch',89:'pull request pr',90:'review',91:'merge',93:'issues',96:'projects',98:'discussions',99:'wiki',102:'tags 版本号',104:'v0.1.0',106:'zip 旧版本',107:'index.html',109:'releases',110:'assets',112:'github pages dns',113:'main',114:'actions 部署',116:'portfolio 求职 实习'};
+const pad=n=>String(n).padStart(2,'0'),time=n=>pad(Math.floor(Math.round(n)/60))+':'+pad(Math.round(n)%60);
+let cur=-1,found=[],active=-1;
+function playbackError(){
+ $('#err').textContent=en?'Playback failed. Try opening the MP4 below.':'暂时无法播放，请尝试下方的「单独播放 MP4」。';
+ $('#err').hidden=false
+}
+v.addEventListener('error',playbackError);
+v.addEventListener('playing',()=>$('#err').hidden=true);
+function go(t){
+ v.currentTime=Math.max(0,t);
+ v.play().catch(err=>{if(err.name!=='AbortError')playbackError()});
+ update()
+}
+function update(){
+ const at=v.currentTime+.012,k=Math.max(0,chapters.findLastIndex(r=>r[0]<=at));
+ if(cur!==k){cur=k;$('#which').textContent=chapters[k][1];$('#no').textContent=pad(k+1);$('#note').textContent=tips[k]}
+ const now=search.value.trim()?found.findIndex(([s,,end])=>at>=s&&at<end):k;
+ if(now!==active){active=now;Array.from(nav.children).forEach((b,n)=>b.setAttribute('aria-current',n===now?'true':'false'))}
+}
+function draw(){
+ const q=search.value.toLowerCase().trim();
+ found=q?subs.filter(([s,msg,e],i)=>(msg+' '+(terms[i]||'')).toLowerCase().includes(q)):chapters;
+ $('#label').textContent=en?(q?'Results':'Chapters'):(q?'搜索结果':'章节目录');
+ $('#counter').textContent=found.length+(en?'':q?' 处':' 章');nav.replaceChildren();nav.scrollTop=0;active=-1;
+ found.forEach(([s,msg],i)=>{
+  let b=document.createElement('button');b.innerHTML='<span class="order"></span><span></span><time></time>';
+  b.children[0].textContent=q?'▶':pad(i+1);b.children[1].textContent=msg;b.children[2].textContent=time(s);b.onclick=()=>go(s);nav.append(b)
+ });
+ if(!found.length){let p=document.createElement('p');p.textContent=en?'No matches. Try Git, Push or Tags.':'没有找到，试试「提交」或「版本」。';nav.append(p)}
+ update()
+}
+search.oninput=draw;search.onkeydown=e=>{if(e.key==='Enter'&&found.length)go(found[0][0])};
+v.ontimeupdate=update;v.onseeked=update;
+$('#replay').onclick=()=>go(chapters[cur][0]);$('#back').onclick=()=>go(v.currentTime-10);
+$('#speed').onchange=e=>v.playbackRate=Number(e.target.value);
+v.onratechange=()=>{const s=$('#speed');if(!Array.from(s.options).some(o=>Number(o.value)===v.playbackRate))s.add(new Option(v.playbackRate+(en?'×':' 倍'),v.playbackRate));s.value=Array.from(s.options).find(o=>Number(o.value)===v.playbackRate).value};
+draw();
+</script>
+</html>

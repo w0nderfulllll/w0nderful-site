@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>w0nderful — Games & Apps</title>
+<title>w0nderful — Games, Apps & Videos</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px;color-scheme:dark}body{margin:0;background:#090d14;color:#f4f7ff;font:16px Inter,"Segoe UI",Arial,"Microsoft YaHei",sans-serif;--ice:#7af5df;--muted:#a5b2c3;--line:#ffffff19}button,a,input,select{font:inherit;color:inherit}a{text-decoration:none}button,select{cursor:pointer}button{background:none;padding:0;border:0}button,a{transition:.2s}button:hover,a:hover{color:var(--ice)}button:active{transform:scale(.98)}h1,h2,h3,p{margin:0}p{line-height:1.8;color:var(--muted);text-wrap:pretty}svg{height:20px;width:20px;flex:none;vertical-align:middle}svg *{vector-effect:non-scaling-stroke}.bound{width:min(87%,1376px);margin:auto}.row,header,nav,.brand,.btn,.label,.langs,.filters,.pager,.tags,footer{display:flex;align-items:center;gap:14px}.row,header,footer{justify-content:space-between}header{height:78px}.brand{font-size:25px;letter-spacing:-1.3px;font-weight:750;gap:10px}.brand svg{width:39px;height:32px;color:var(--ice)}.beta,.mono,.label,time,.tags,.pager{font:12px Consolas,monospace;letter-spacing:.075em}.beta{font-size:10px;padding:3px 6px;border-radius:5px;color:var(--ice);border:1px solid #72e5d655;background:#72e5d60b;margin:3px 0 0 2px}nav{gap:clamp(24px,3vw,52px);color:#b4bece;font-size:15px}nav a:first-child{color:white}.langs{font-size:14px;gap:8px;padding:9px 13px;border:1px solid var(--line);border-radius:24px}.langs svg{width:17px}
 .hero{isolation:isolate;position:relative;height:clamp(520px,43vw,720px);overflow:hidden;background:#0b1421;border-block:1px solid #ffffff09}
@@ -16,12 +16,58 @@ nav .site-link:hover{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:960px){nav{gap:16px;font-size:14px}}
 @media(max-width:760px){header{height:auto;padding:15px 0 12px;flex-wrap:wrap;gap:13px}nav{order:3;width:100%;justify-content:space-between;gap:5px;flex-wrap:wrap}}
 @media(max-width:410px){nav{font-size:clamp(12px,3.35vw,14px)}}
+#projects{position:relative}
+#videos{position:absolute;top:0;left:0}
+nav a:first-child{color:inherit}
+nav a[aria-current],nav a:hover{color:white}
+.video-card{display:flex;position:relative}
+.video-art{background:#092230 url("videos/github-101/branch.svg") center/cover no-repeat}
+.video-art time{position:absolute;bottom:13px;right:13px;background:#020911cc;padding:4px 8px;border-radius:6px;letter-spacing:.03em}
+.video-card .chip svg{width:13px}
+.video-card .btn{display:none}
+.grid.videos-only{grid-template-columns:1fr}
+.videos-only .video-card{display:grid;grid-template-columns:42% 1fr;align-items:center}
+.videos-only .cover{height:100%;aspect-ratio:16/9}
+.videos-only .desc{padding:clamp(22px,3vw,54px)}
+.videos-only h3{font-size:clamp(24px,2.4vw,36px)}
+.videos-only .row svg{display:none}
+.videos-only .desc p{font-size:16px}
+.videos-only .btn{display:inline-flex;margin-top:22px;height:44px;padding:0 20px}
+.video-card .btn svg{color:inherit;width:17px}
+@media(min-width:1120px){
+  .grid.all-projects{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(15px,1.45vw,24px)}
+  .all-projects .desc{padding:clamp(16px,1.5vw,22px)}
+  .all-projects h3{font-size:clamp(20px,1.58vw,24px)}
+}
+@media(min-width:681px) and (max-width:1119px){
+  .grid.all-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .videos-only .video-card{grid-template-columns:46% 1fr}
+  .videos-only .desc p{font-size:14px}
+}
+@media(max-width:840px){
+  header{height:auto;flex-wrap:wrap;padding:15px 0 12px;gap:14px}
+  nav{order:3;gap:8px;width:100%;justify-content:space-between}
+}
+@media(max-width:680px){
+  .videos-only .video-card{display:flex}
+  .videos-only .desc{padding:20px}
+  .videos-only .cover{height:auto}
+  .videos-only .btn{margin-top:16px}
+  #projects .head{align-items:flex-start;flex-direction:column}
+  .filters button{min-width:52px}
+}
+@media(max-width:415px){
+  nav{gap:4px}
+  html[lang=en] nav{font-size:clamp(11px,3.3vw,13.5px)}
+}
 </style></head><body id="top">
 <header class="bound"><a href="#top" class="brand"><svg viewBox="0 0 40 30" fill="currentColor"><path d="M0 4h9l4 14 5-11h6l3 11 5-16h8l-9 26h-8l-3-10-5 10H7z"/></svg>w0nderful<span class="beta">BETA</span></a><nav></nav><button class="langs" id="lang"></button></header>
 <main><section class="hero"><canvas id="sky" aria-hidden="true"></canvas><div class="stars"></div><div class="shade"></div>
 <div class="bound inner"><span class="label"></span><h1></h1><p></p><div class="actions"><button id="launch" class="btn primary"></button><button id="more" class="btn"></button></div></div>
 <div class="bound row ctrl"><div class="steps"></div><div class="pager"><span></span><button id="prev" class="circle"></button><button id="next" class="circle"></button></div></div></section>
-<section class="bound block" id="projects"><div class="row head"><h2></h2><div class="filters"></div></div><div class="grid"></div></section>
+<section class="bound block" id="projects"><span id="videos" aria-hidden="true"></span><div class="row head"><h2></h2><div class="filters"></div></div><div class="grid"></div></section>
 <section class="bound block" id="log"></section><section class="bound block" id="about"></section></main>
 <footer class="bound"><a href="#top" class="brand"></a><a href="#top" id="back"></a></footer>
 <dialog aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button class="circle" id="close">✕</button></div><div id="content"></div></dialog>
@@ -94,7 +140,9 @@ function art(canvas,i,small){
  if(i===1){['#ff6f74','#ffb562','#78fbe0','#9378ff'].forEach((col,n)=>{c.fillStyle=col;c.fillRect(-25+n%2*27,-25+(n>>1)*27,23,23)})}
  else {c.strokeStyle='#b5a6ff';c.lineWidth=6;c.beginPath();c.arc(0,0,26,-1.57,3.62);c.stroke();c.fillStyle='#e3deff';c.fillRect(-3,-12,6,23);c.fillRect(7,-12,6,23)}
 }
-let en=false,slide=0,filter=0,cleanup=()=>{},L=(zh,eng)=>en?eng:zh;
+const filters=['projects','games','apps','videos'];
+const category=()=>Math.max(0,filters.indexOf(location.hash.slice(1)));
+let en=new URLSearchParams(location.search).get('lang')==='en',slide=0,filter=category(),cleanup=()=>{},L=(zh,eng)=>en?eng:zh;
 const names=['Nightfall','Pixel Lab','Orbit'];
 function desc(i){return [L('沿着月光照亮的海岸飞行，避开礁石，收集 10 颗星，点亮远方的灯塔。','Fly along the coast at dusk. Collect starlight and dodge the rocks ahead.'),L('在 16 × 16 的画布上画出像素角色，导出透明背景的 PNG。','Draw a character on a 16 × 16 grid and export a transparent PNG.'),L('选一段专注时间，让倒计时陪你完成下一件小事。','Choose a focus interval and make time for your next small task.')][i]}
 function title(i){return i?L('网页应用','Web app'):L('网页游戏','Web game')}
@@ -108,17 +156,58 @@ function showSlide(i){
  $$('.steps button').forEach((b,j)=>{b.classList.toggle('active',j===slide);b.setAttribute('aria-pressed',j===slide)});
  art($('#sky'),slide,false)
 }
+function videoCard(){
+ const card=document.createElement('a');
+ card.href='videos/github-101/'+(location.protocol==='file:'?'index.html':'')+(en?'?lang=en':'');
+ card.className='card video-card';
+ card.innerHTML='<div class="cover video-art"><span class="chip">'+icon('play')+L('视频','Video')+'</span><time datetime="PT10M">10:00</time></div>'
+   +'<div class="desc"><div class="row"><h3>'+L('GitHub 入门课','GitHub 101')+'</h3>'+icon('arrow')+'</div>'
+   +'<p>'+L('从游戏存档到发布网站，10 分钟学会用 GitHub 管理项目。','Learn to track changes and publish a site. In Mandarin with Chinese captions.')+'</p>'
+   +'<span class="btn primary">'+icon('play')+L('观看视频','Watch video')+'</span></div>';
+ return card
+}
+function highlightNav(){
+ const key=['#log','#about','#top'].includes(location.hash)?location.hash.slice(1):filter===3?'videos':filter?'projects':location.hash.slice(1)||'top';
+ $$('nav a[href^="#"]').forEach(a=>{
+  if(a.hash==='#'+key)a.setAttribute('aria-current','location');
+  else a.removeAttribute('aria-current')
+ })
+}
 function cards(){
  $('.filters').replaceChildren();$('.grid').replaceChildren();
- [L('全部','All'),L('游戏','Games'),L('应用','Apps')].forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.className=filter===i?'active':'';b.setAttribute('aria-pressed',filter===i);b.onclick=()=>{filter=i;cards();$$('.filters button')[i].focus({preventScroll:true})};$('.filters').append(b)});
+ const grid=$('.grid');
+ grid.classList.toggle('all-projects',filter===0);
+ grid.classList.toggle('videos-only',filter===3);
+ [L('全部','All'),L('游戏','Games'),L('应用','Apps'),L('视频','Videos')].forEach((v,i)=>{
+  const b=document.createElement('button');
+  b.textContent=v;
+  b.className=filter===i?'active':'';
+  b.setAttribute('aria-pressed',filter===i);
+  b.onclick=()=>{
+   filter=i;
+   history.replaceState(null,'','#'+filters[i]);
+   cards();
+   $$('.filters button')[i].focus({preventScroll:true})
+  };
+  $('.filters').append(b)
+ });
+ highlightNav();
  names.forEach((v,i)=>{
  if(filter&&filter!==(i?2:1))return;
  let b=document.createElement('button');b.className='card';b.innerHTML='<div class="cover"><canvas></canvas><span class="chip">'+icon(i?'app':'game')+title(i)+'</span></div><div class="desc"><div class="row"><h3>'+v+'</h3>'+icon('arrow')+'</div><p>'+desc(i)+'</p></div>';$('.grid').append(b);art(b.querySelector('canvas'),i,true);b.onclick=()=>details(i)
  })
+ if(filter===0||filter===3)grid.append(videoCard())
 }
+window.addEventListener('hashchange',()=>{
+ if(filters.includes(location.hash.slice(1))||location.hash==='#top'||!location.hash){
+  filter=category();
+  cards()
+ }
+ highlightNav()
+});
 function page(){
  document.documentElement.lang=en?'en':'zh-CN';
- $('nav').innerHTML=['top','projects','log','about'].map((id,i)=>'<a href="#'+id+'">'+L(['首页','作品','开发日志','关于'],['Home','Projects','Devlog','About'])[i]+'</a>').join('');
+ $('nav').innerHTML=['top','projects','videos','log','about'].map((id,i)=>'<a href="#'+id+'">'+L(['首页','作品','视频','开发日志','关于'],['Home','Projects','Videos','Devlog','About'])[i]+'</a>').join('');
  const portfolio=document.createElement('a');
  portfolio.className='site-link';
  portfolio.href=location.protocol==='https:'?'https://yangjingtian.com/':'http://yangjingtian.com/';
@@ -134,7 +223,7 @@ function page(){
  [L('Pixel Lab 为什么只用 16 × 16 的画布？','Why Pixel Lab starts with 16 × 16'),L('只有 256 个格子时，一个像素就能改变表情。试试先画一个笑脸，再把一只眼睛往上移动一格。导出时每个格子放大到 32 像素，留空的部分保持透明。','One pixel can change an expression. Draw a smile and move one eye up a square. On export each square becomes 32 pixels wide, while untouched areas stay transparent.')]];
  $('#log').innerHTML='<h2>'+L('开发日志','Devlog')+'</h2>'+notes.map(([t],j)=>'<button class="log row"><time>NOTE / 0'+(2-j)+'</time><b>'+t+'</b>'+icon('arrow')+'</button>').join('');
  $$('.log').forEach((b,i)=>b.onclick=()=>openBox(notes[i][0],'<p>'+notes[i][1]+'</p>'));
- $('#about').innerHTML='<h2>'+L('关于 w0nderful','About w0nderful')+'</h2><p>'+L('这里是我的独立开发空间。我在这里做小游戏、写实用工具，也记录它们从想法变成作品的过程。这个 Beta 版本里的作品都可以在浏览器里直接体验。','My space for indie games, small tools and notes about making them. Everything in this beta runs right in your browser.')+'</p>';
+ $('#about').innerHTML='<h2>'+L('关于 w0nderful','About w0nderful')+'</h2><p>'+L('这里是我的独立开发空间。我在这里做小游戏、写实用工具，也用视频和开发日志记录制作过程。这个 Beta 版本里的作品都可以在浏览器里直接体验。','My space for indie games, small tools, tutorials and devlogs. Everything in this beta runs right in your browser.')+'</p>';
  $('footer .brand').innerHTML=$('header .brand').innerHTML;$('#back').textContent=L('返回顶部 ↑','Back to top ↑')
 }
 function openBox(t,html){cleanup();cleanup=()=>{};$('#heading').textContent=t;box.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
@@ -181,7 +270,13 @@ function clock(){
  function reset(){end=0;left=Number($('#len').value)*60000;display()}
  $('#reset').onclick=$('#len').onchange=reset;$('#go').onclick=()=>{display();if(!left)reset();end=end?0:Date.now()+left;display()};reset();let id=setInterval(display,250);cleanup=()=>clearInterval(id)
 }
-$('#lang').onclick=()=>{en=!en;page()};$('#next').onclick=()=>showSlide(slide+1);$('#prev').onclick=()=>showSlide(slide-1);$('#launch').onclick=()=>run(slide);$('#more').onclick=()=>details(slide);
+$('#lang').onclick=()=>{
+ en=!en;
+ const url=new URL(location.href);
+ if(en)url.searchParams.set('lang','en');else url.searchParams.delete('lang');
+ history.replaceState(null,'',url);
+ page()
+};$('#next').onclick=()=>showSlide(slide+1);$('#prev').onclick=()=>showSlide(slide-1);$('#launch').onclick=()=>run(slide);$('#more').onclick=()=>details(slide);
 for(let i=0;i<19;i++){let s=document.createElement('i');s.className='spark';s.style.cssText='left:'+(38+Math.random()*59)+'%;top:'+Math.random()*44+'%;animation-delay:-'+Math.random()*4+'s';$('.stars').append(s)}
 page();let resize;window.onresize=()=>{clearTimeout(resize);resize=setTimeout(()=>showSlide(slide),100)}
 </script></body></html>
