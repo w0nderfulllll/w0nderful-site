@@ -84,6 +84,12 @@ function gallery(){
   }
   list.classList.toggle('filtered',active!=='projects');
 }
+// Only the first l belongs to the spoken name.
+const extraLetters=[-4,-11,-18,-18,-10,0,6,3,-8].map((offset,i)=>
+  `<span style="--step:${i+1};--rise:${offset/100}em">l</span>`
+).join('');
+const worksName=`<b>w0nderful<span class="letter-wave" aria-hidden="true">${extraLetters}</span></b>`;
+
 function render(){
   document.documentElement.lang=en?'en':'zh-CN';
   $('#show').setAttribute('aria-label',L('精选作品','Featured projects'));
@@ -99,7 +105,7 @@ function render(){
   });
   featureWork(selected);
   $('.scroll').innerHTML=L('所有作品','All projects')+icon('down');
-  $('#works h2').innerHTML=L('<span><b>w0nderful</b> 的</span>游戏、工具和视频。','<b>w0nderful</b> makes games, tools and videos.');
+  $('#works h2').innerHTML=L(`<span>${worksName} 的</span>游戏、工具和视频`,`${worksName} makes games, tools and videos`);
   $('.filters').setAttribute('aria-label',L('作品分类','Project filters'));
   gallery();
   $('#about h2').textContent=L('想知道它们是怎么做出来的？','Curious how they were made?');

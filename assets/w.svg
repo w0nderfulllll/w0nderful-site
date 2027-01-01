@@ -1,6 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" color="#80b7de" viewBox="0 0 164 156" aria-hidden="true">
-<g transform="rotate(-6 82 78)">
-<path fill="currentColor" d="M82 0C101 0 105 19 116 20C135 19 150 25 148 48C146 59 164 62 164 78C164 96 147 98 147 111C148 135 130 140 114 137C102 135 101 156 82 156S61 135 49 137C33 140 15 135 17 111C17 98 0 96 0 78C0 62 18 59 16 48C14 25 29 19 48 20C59 19 63 0 82 0Z"/>
-<path fill="#10152a" d="M24 51 Q37 45 53 48L61 86 73 49Q82 46 94 49L104 86 114 49Q133 46 141 53L119 111Q105 115 93 112L82 83 72 112Q60 115 46 111Z"/>
-<path class="blink" d="M69 30q1-7 5-7t4 7q0 8-5 8t-4-8m15 0q1-7 5-7t4 7q0 8-5 8t-4-8" fill="#10152a"/>
-<path d="M76 123q6 7 13 0" fill="none" stroke="#10152a" stroke-width="4" stroke-linecap="round"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" role="img" aria-labelledby="name">
+  <title id="name">w0nderful</title>
+  <defs>
+    <g id="star"><path d="M0-10L2.69-3.71L9.51-3.09L4.36 1.42L5.88 8.09L0 4.6L-5.88 8.09L-4.36 1.42L-9.51-3.09L-2.69-3.71Z" fill="#ffda29" stroke="none" stroke-width="0"/></g>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M5 43C12 119 63 163 100 185C137 163 188 119 195 43C178 94 136 127 100 147C64 127 22 94 5 43Z" fill="#111321" stroke="#111321" stroke-width="5.5"/>
+    <path d="M5 43C12 119 63 163 100 185C137 163 188 119 195 43C178 94 136 127 100 147C64 127 22 94 5 43Z" fill="#111321" stroke="#f9c61e" stroke-width="1.8"/>
+    <use href="#star" transform="translate(100 164) rotate(0) scale(1.06)"/>
+    <use href="#star" transform="translate(80 151) rotate(-14) scale(0.68)"/>
+    <use href="#star" transform="translate(120 151) rotate(14) scale(0.68)"/>
+    <use href="#star" transform="translate(64 139) rotate(-25) scale(0.47)"/>
+    <use href="#star" transform="translate(136 139) rotate(25) scale(0.47)"/>
+    <path d="M100 5C129 5 162 16 185 30C184 77 157 117 100 149C43 117 16 77 15 30C38 16 71 5 100 5Z" fill="#111321" stroke="#111321" stroke-width="7"/>
+    <path d="M100 5C129 5 162 16 185 30C184 77 157 117 100 149C43 117 16 77 15 30C38 16 71 5 100 5Z" fill="#ffcf12" stroke="none" stroke-width="0"/>
+    <g fill="#111321" stroke="none" stroke-width="0" paint-order="stroke fill"><path d="M93 19C96 17 99 18 98 23C98 29 95 36 93 37C89 39 88 35 88.7 31C89 27 91 20 93 19ZM110 17.8C114 16 116 19 115 23C114 28 111 35 109 36C105 38 104 34 105 29C106 23 108 18.7 110 17.8Z"/>
+    <path d="M77 38C79 36 81 39 85 41C97 48 109 49 121 37C125 33 128 35 125 40C121 48 112 54 101 54C90 54 81 48 77 42C76 40 76 39 77 38Z"/><path d="M40 54C38 48 49 38 57 42C62 44 61 50 60 59C58 71 58 80 60 88C70 75 82 60 93 61C103 62 96 79 100 88C118 67 143 41 163 33C169 30 172 34 168 39C147 58 125 80 108 103C97 115 82 99 85 84C74 96 64 117 53 109C43 104 42 74 45 53Q42 56 40 54Z"/></g>
+    <path d="M18 138C25 126 116 102 172 94C190 93 189 103 169 107C175 104 176 102 173 102C130 108 68 129 29 145C21 149 14 147 18 138Z" fill="#111321" stroke="#ffd11d" stroke-width="2.8"/>
+  </g>
+</svg>
