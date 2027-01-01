@@ -117,6 +117,8 @@ function launch(){
 }
 $("#split").onclick=launch;
 function show(next){
+  if(next==="run") window.gameMetrics?.("blob_arena", mode==="pause"?"resume":"start");
+  else if(next==="pause" || next==="end") window.gameMetrics?.("blob_arena",next);
   mode=next;pointer=null;mouseAim=null;keys.clear();
   const rank=stats();
   $("section").hidden=mode==="run";

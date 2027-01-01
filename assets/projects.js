@@ -69,16 +69,16 @@ function fly(){
  function draw(){c.drawImage(bg,0,0,480,285);c.fillStyle='#03112675';c.fillRect(0,0,480,285);
  for(let o of things){c.fillStyle=o.star?'#ffeb84':'#ff635d';c.font='bold 25px Arial';c.textAlign='center';c.fillText(o.star?'★':'◆',o.x,o.y+8)}
  c.fillStyle='#ffb04a';c.fillRect(34,y-2,14,4);c.fillStyle='#8affec';c.beginPath();c.moveTo(42,y-10);c.lineTo(70,y);c.lineTo(42,y+10);c.lineTo(47,y);c.fill();c.fillStyle='#fff';c.fillRect(49,y-2,10,4)}
- function stop(){playing=false;cancelAnimationFrame(frame);$('#pause').textContent='';$('#start').hidden=false;$('#start').style.display='flex';$('#start').textContent=L('重新开始','Restart')}
+ function stop(){window.gameMetrics?.("nightfall","end");playing=false;cancelAnimationFrame(frame);$('#pause').textContent='';$('#start').hidden=false;$('#start').style.display='flex';$('#start').textContent=L('重新开始','Restart')}
  function tick(t){let dt=Math.min(.04,(t-last)/1000);last=t;if(keys.ArrowDown||keys.ArrowUp)goal=y+((keys.ArrowDown?1:0)-(keys.ArrowUp?1:0))*dt*250;
  y+=Math.max(-dt*285,Math.min(dt*285,goal-y));y=Math.min(272,Math.max(13,y));next-=dt;
  if(next<=0){things.push({x:495,y:30+Math.random()*224,star:count++%2===0});next=1.12}
  for(let o of things){o.x-=dt*(118+n*5);if(Math.hypot(o.x-54,o.y-y)<20){if(!o.star){stop();$('#hint').textContent=L('撞到礁石了，再来一次吧。','You hit a rock. Try again!');return}o.x=-50;$('#score').textContent='★ '+(++n)+' / 10';if(n===10){stop();$('#hint').textContent=L('抵达灯塔！你收集了全部星光。','Lighthouse reached! All stars collected.');return}}}
  things=things.filter(o=>o.x>-20);draw();frame=requestAnimationFrame(tick)}
- function resume(){last=performance.now();playing=true;$('#pause').textContent=L('暂停','Pause');frame=requestAnimationFrame(tick)}
- $('#pause').onclick=()=>{if(playing){playing=false;cancelAnimationFrame(frame);$('#pause').textContent=L('继续','Resume')}else resume()};
- let original=$('#hint').textContent;$('#start').onclick=()=>{y=goal=142;count=n=next=0;things=[];$('#score').textContent='★ 0 / 10';$('#hint').textContent=original;$('#start').style.display='none';resume()};draw();
- cleanup=()=>{cancelAnimationFrame(frame);window.removeEventListener('keydown',key);window.removeEventListener('keyup',key)}
+ function resume(){window.gameMetrics?.("nightfall","resume");last=performance.now();playing=true;$('#pause').textContent=L('暂停','Pause');frame=requestAnimationFrame(tick)}
+ $('#pause').onclick=()=>{if(playing){window.gameMetrics?.("nightfall","pause");playing=false;cancelAnimationFrame(frame);$('#pause').textContent=L('继续','Resume')}else resume()};
+ let original=$('#hint').textContent;$('#start').onclick=()=>{window.gameMetrics?.("nightfall","start");y=goal=142;count=n=next=0;things=[];$('#score').textContent='★ 0 / 10';$('#hint').textContent=original;$('#start').style.display='none';resume()};draw();
+ cleanup=()=>{window.gameMetrics?.("nightfall","close");cancelAnimationFrame(frame);window.removeEventListener('keydown',key);window.removeEventListener('keyup',key)}
 }
 function paint(){
  openBox('Pixel Lab','<canvas id="paint" width="320" height="320"></canvas><div class="toolbar" id="colors"></div><div class="toolbar"><button id="erase">'+L('橡皮','Erase')+'</button><button id="undo">'+L('撤销','Undo')+'</button><button id="export">'+L('导出 PNG','Export PNG')+'</button></div><p>'+L('关闭前请先导出作品。','Export your drawing before closing.')+'</p>');
