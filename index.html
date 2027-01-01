@@ -1,282 +1,75 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>w0nderful — Games, Apps & Videos</title>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px;color-scheme:dark}body{margin:0;background:#090d14;color:#f4f7ff;font:16px Inter,"Segoe UI",Arial,"Microsoft YaHei",sans-serif;--ice:#7af5df;--muted:#a5b2c3;--line:#ffffff19}button,a,input,select{font:inherit;color:inherit}a{text-decoration:none}button,select{cursor:pointer}button{background:none;padding:0;border:0}button,a{transition:.2s}button:hover,a:hover{color:var(--ice)}button:active{transform:scale(.98)}h1,h2,h3,p{margin:0}p{line-height:1.8;color:var(--muted);text-wrap:pretty}svg{height:20px;width:20px;flex:none;vertical-align:middle}svg *{vector-effect:non-scaling-stroke}.bound{width:min(87%,1376px);margin:auto}.row,header,nav,.brand,.btn,.label,.langs,.filters,.pager,.tags,footer{display:flex;align-items:center;gap:14px}.row,header,footer{justify-content:space-between}header{height:78px}.brand{font-size:25px;letter-spacing:-1.3px;font-weight:750;gap:10px}.brand svg{width:39px;height:32px;color:var(--ice)}.beta,.mono,.label,time,.tags,.pager{font:12px Consolas,monospace;letter-spacing:.075em}.beta{font-size:10px;padding:3px 6px;border-radius:5px;color:var(--ice);border:1px solid #72e5d655;background:#72e5d60b;margin:3px 0 0 2px}nav{gap:clamp(24px,3vw,52px);color:#b4bece;font-size:15px}nav a:first-child{color:white}.langs{font-size:14px;gap:8px;padding:9px 13px;border:1px solid var(--line);border-radius:24px}.langs svg{width:17px}
-.hero{isolation:isolate;position:relative;height:clamp(520px,43vw,720px);overflow:hidden;background:#0b1421;border-block:1px solid #ffffff09}
-#sky,.shade,.stars{position:absolute;inset:0;width:100%;height:100%;z-index:-3;image-rendering:pixelated}.shade{z-index:-1;background:linear-gradient(90deg,#080d16fa 0%,#080e18ce 20%,#060e1a74 38%,transparent 60%),linear-gradient(0deg,#090d14bf,transparent 24%)}.stars{z-index:-2;pointer-events:none}.spark{position:absolute;width:3px;height:3px;background:white;box-shadow:0 0 8px #cff;animation:pulse 3s infinite alternate}@keyframes pulse{from{opacity:.12}to{opacity:.95}}
-.inner{display:flex;height:100%;flex-direction:column;justify-content:center;align-items:start;padding-bottom:24px}.label{gap:10px;font-weight:bold;color:var(--ice);letter-spacing:.14em}.label:before{content:"";width:28px;height:2px;background:currentColor}h1{font-size:clamp(72px,7.8vw,132px);line-height:1.04;letter-spacing:-.067em;font-weight:700;margin:20px 0 18px}.inner p{color:#d1dce8;max-width:min(38vw,22em);text-wrap:balance;font-size:clamp(16px,1.22vw,21px);min-height:3.6em}.actions{display:flex;gap:14px;margin-top:30px}.btn{border-radius:12px;padding:0 24px;height:50px;justify-content:center;gap:9px;font-weight:600;font-size:15px;background:#101b2ba8;backdrop-filter:blur(12px);border:1px solid #ffffff42}.btn:hover{border-color:var(--ice)}.primary{background:var(--ice);color:#071820;border-color:transparent}.primary:hover{background:#a9ffed;color:#071820;transform:translateY(-2px)}.ctrl{position:absolute;bottom:30px;left:50%;transform:translateX(-50%)}.steps{display:flex;gap:7px}.steps button{padding:12px 0;width:27px}.steps button:after{content:"";display:block;height:3px;background:#ffffff54;border-radius:6px}.steps .active{width:46px}.steps .active:after{background:var(--ice)}.pager{gap:10px}.pager span{margin-right:10px;color:#d5e1ec}.circle{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff42;display:grid;place-items:center;background:#09101b85;backdrop-filter:blur(8px)}.circle:hover{border-color:var(--ice)}.circle svg{width:18px}
-.block{padding:54px 0 66px}h2{font-size:clamp(27px,2.4vw,40px);letter-spacing:-.04em;font-weight:650}.filters{border-radius:50px;padding:4px;background:#111824;gap:2px;border:1px solid #ffffff09}.filters button{border-radius:40px;padding:7px 20px;font-size:14px;color:var(--muted)}.filters .active{background:#283445;color:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}.card{background:#101722;border-radius:20px;border:1px solid var(--line);overflow:hidden;text-align:left;display:flex;flex-direction:column}.card:hover{border-color:#a7faff70;transform:translateY(-4px);color:white}.cover{width:100%;aspect-ratio:1.85;position:relative;overflow:hidden}.cover canvas{display:block;width:100%;height:100%;image-rendering:pixelated}.chip{position:absolute;top:16px;left:16px;background:#070d19ab;font-size:12px;padding:6px 11px;backdrop-filter:blur(10px);border:1px solid #ffffff20;border-radius:8px;display:flex;align-items:center;gap:6px}.chip svg{width:16px;height:16px}.desc{padding:22px;width:100%}h3{font-size:24px;letter-spacing:-.03em}.desc p{font-size:14px;margin-top:10px}.desc svg{color:var(--ice)}.log,#about,footer{border-top:1px solid var(--line)}.log{width:100%;padding:24px 0;text-align:left}.log:first-of-type{margin-top:26px}.log b{flex:1;font-size:18px;font-weight:500}.log time{color:var(--muted);min-width:128px}#about p{max-width:660px;margin-top:20px}footer{padding:30px 0;font-size:14px;color:var(--muted)}footer .brand{font-size:19px;color:white}footer .brand svg{width:30px}
-dialog{border:1px solid #ffffff26;border-radius:24px;padding:26px;width:min(92%,610px);background:#0e1623;color:white;max-height:92dvh}dialog::backdrop{background:#030711cc;backdrop-filter:blur(10px)}dialog .row{margin-bottom:20px}dialog p{margin:12px 0}.tags{color:var(--ice);margin-top:20px}dialog .btn{margin-top:18px}#play,#paint{display:block;touch-action:none;border-radius:14px;max-width:100%;margin:auto;image-rendering:pixelated}#play{width:100%}#paint{background:#fff;cursor:crosshair;width:min(100%,360px);border-radius:4px}.toolbar{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}.toolbar button,.toolbar input,.toolbar select{padding:6px 12px;background:#1d2b40;border-radius:8px;border:1px solid #ffffff21}.toolbar .swatch{padding:0;width:29px;height:29px;border-radius:50%}.swatch.selected{outline:2px solid white;outline-offset:3px}#clock{font:bold clamp(52px,12vw,100px) monospace;text-align:center;letter-spacing:-.07em;color:#b4a7ff;margin:28px 0}.center{text-align:center}.center .btn{margin:18px auto}.mono{color:var(--ice)}
-@media(max-width:820px){.bound{width:90%}.grid{grid-template-columns:1fr 1fr;gap:16px}nav{gap:20px}header{height:68px}.brand{font-size:21px;gap:7px}.inner p{max-width:46vw}.btn{padding:0 18px}.log time{min-width:92px}}
-@media(max-width:680px){header{height:auto;padding:15px 0 12px;flex-wrap:wrap;gap:13px}nav{order:3;width:100%;justify-content:space-between;font-size:14px}.hero{height:620px}#sky,.stars{height:58%;width:100%;top:0}.shade{background:linear-gradient(0deg,#0b111b 44%,transparent 70%)}.inner{justify-content:end;padding-bottom:87px}.label{font-size:11px}h1{font-size:clamp(54px,15.5vw,78px);margin:11px 0}.inner p{font-size:15px;max-width:100%}.actions{margin-top:20px;gap:10px}.btn{height:45px;font-size:14px;padding:0 16px}.ctrl{bottom:20px}.circle{width:36px;height:36px}.block{padding:36px 0}.filters button{padding:6px 12px;font-size:13px}.grid{grid-template-columns:1fr;margin-top:22px}.log{flex-wrap:wrap;gap:8px}.log time{width:100%}.log b{font-size:16px}.desc{padding:18px}.langs{padding:6px 10px}dialog{padding:16px}.head{flex-wrap:wrap}footer .beta{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-nav .site-link{white-space:nowrap;color:var(--ice);font-weight:500}
-nav .site-link:hover{text-decoration:underline;text-underline-offset:5px}
-@media(max-width:960px){nav{gap:16px;font-size:14px}}
-@media(max-width:760px){header{height:auto;padding:15px 0 12px;flex-wrap:wrap;gap:13px}nav{order:3;width:100%;justify-content:space-between;gap:5px;flex-wrap:wrap}}
-@media(max-width:410px){nav{font-size:clamp(12px,3.35vw,14px)}}
-#projects{position:relative}
-#videos{position:absolute;top:0;left:0}
-nav a:first-child{color:inherit}
-nav a[aria-current],nav a:hover{color:white}
-.video-card{display:flex;position:relative}
-.video-art{background:#092230 url("videos/github-101/branch.svg") center/cover no-repeat}
-.video-art time{position:absolute;bottom:13px;right:13px;background:#020911cc;padding:4px 8px;border-radius:6px;letter-spacing:.03em}
-.video-card .chip svg{width:13px}
-.video-card .btn{display:none}
-.grid.videos-only{grid-template-columns:1fr}
-.videos-only .video-card{display:grid;grid-template-columns:42% 1fr;align-items:center}
-.videos-only .cover{height:100%;aspect-ratio:16/9}
-.videos-only .desc{padding:clamp(22px,3vw,54px)}
-.videos-only h3{font-size:clamp(24px,2.4vw,36px)}
-.videos-only .row svg{display:none}
-.videos-only .desc p{font-size:16px}
-.videos-only .btn{display:inline-flex;margin-top:22px;height:44px;padding:0 20px}
-.video-card .btn svg{color:inherit;width:17px}
-@media(min-width:1120px){
-  .grid.all-projects{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(15px,1.45vw,24px)}
-  .all-projects .desc{padding:clamp(16px,1.5vw,22px)}
-  .all-projects h3{font-size:clamp(20px,1.58vw,24px)}
-}
-@media(min-width:681px) and (max-width:1119px){
-  .grid.all-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:900px){
-  .videos-only .video-card{grid-template-columns:46% 1fr}
-  .videos-only .desc p{font-size:14px}
-}
-@media(max-width:840px){
-  header{height:auto;flex-wrap:wrap;padding:15px 0 12px;gap:14px}
-  nav{order:3;gap:8px;width:100%;justify-content:space-between}
-}
-@media(max-width:680px){
-  .videos-only .video-card{display:flex}
-  .videos-only .desc{padding:20px}
-  .videos-only .cover{height:auto}
-  .videos-only .btn{margin-top:16px}
-  #projects .head{align-items:flex-start;flex-direction:column}
-  .filters button{min-width:52px}
-}
-@media(max-width:415px){
-  nav{gap:4px}
-  html[lang=en] nav{font-size:clamp(11px,3.3vw,13.5px)}
-}
-</style></head><body id="top">
-<header class="bound"><a href="#top" class="brand"><svg viewBox="0 0 40 30" fill="currentColor"><path d="M0 4h9l4 14 5-11h6l3 11 5-16h8l-9 26h-8l-3-10-5 10H7z"/></svg>w0nderful<span class="beta">BETA</span></a><nav></nav><button class="langs" id="lang"></button></header>
-<main><section class="hero"><canvas id="sky" aria-hidden="true"></canvas><div class="stars"></div><div class="shade"></div>
-<div class="bound inner"><span class="label"></span><h1></h1><p></p><div class="actions"><button id="launch" class="btn primary"></button><button id="more" class="btn"></button></div></div>
-<div class="bound row ctrl"><div class="steps"></div><div class="pager"><span></span><button id="prev" class="circle"></button><button id="next" class="circle"></button></div></div></section>
-<section class="bound block" id="projects"><span id="videos" aria-hidden="true"></span><div class="row head"><h2></h2><div class="filters"></div></div><div class="grid"></div></section>
-<section class="bound block" id="log"></section><section class="bound block" id="about"></section></main>
-<footer class="bound"><a href="#top" class="brand"></a><a href="#top" id="back"></a></footer>
-<dialog aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button class="circle" id="close">✕</button></div><div id="content"></div></dialog>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],dlg=$('dialog'),box=$('#content');
-const paths={play:'M6 4L20 12 6 20Z',arrow:'M5 19L19 5M6 5H19V18',prev:'M15 5L8 12 15 19',next:'M9 5L16 12 9 19',globe:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M2 12H22M12 2Q3 12 12 22Q21 12 12 2',game:'M7 6H17Q20 6 21 12L22 17Q22 21 18 18L15 15H9L6 18Q2 21 2 17L3 12Q4 6 7 6ZM6 11H10M8 9V13M15 12H15.2M18 10H18.2',app:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z'};
-const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"><path d="'+paths[k]+'"/></svg>';
-function landscape(canvas,theme=0,small=false){
-let seed=1437;const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
-const ratio=canvas.clientWidth/canvas.clientHeight||canvas.width/canvas.height,H=canvas.height=small?174:300,W=canvas.width=Math.round(H*ratio),c=canvas.getContext('2d');
-function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
-function grad(y,a,b,col){const g=c.createLinearGradient(0,y,0,b);col.forEach((v,i)=>g.addColorStop(i/(col.length-1),v));rect(0,y,W,b-y,g)}
-const pal=[['#040a20','#103465','#176994','#5ac7cc','#a7e8da','#c4fff1','#7affeb'],['#130837','#451f68','#b14077','#fa8863','#ffdf93','#fff1ac','#ffb060'],['#0d0728','#28245d','#695bb0','#af91e0','#eeccfa','#fff7ff','#b8adff']][theme];
-let water=Math.round(H*.735),mx=Math.round(W*(small?.48:ratio<1.85?.60:.665)),my=Math.round(H*.329),R=Math.round(H*.113),tx=Math.round(mx+H*(ratio<1.45?.29:.336)),ty=Math.round(H*.592);
-grad(0,0,water,pal.slice(0,5));
-function light(x,y,r,color){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');rect(x-r,y-r,r*2,r*2,g)}
-light(mx,my,H*.54,pal[6]+'77');
-for(let j=0;j<W*.86;j++){let x=rnd()*W,y=rnd()*water*.85;c.globalAlpha=.28+rnd()*.72;rect(x,y,1,1,'#fff');if(rnd()<.044){rect(x-1,y,3,1,'white');rect(x,y-1,1,3,'white');light(x,y,6,'#d5faff99')}}
-c.globalAlpha=1;
-for(let k=0;k<4;k++){let x=mx+[-.27,.41,-.5,.63][k]*H,y=[.21,.115,.36,.31][k]*H;for(let j=0;j<20;j++)rect(x+j,y-j*.48,1,1,'rgba(215,255,255,'+(.92-j*.046)+')')}
-for(let j=-R;j<=R;j++){let dx=Math.round(Math.sqrt(R*R-j*j));rect(mx-dx,my+j,dx*2,1,pal[5])}
-for(let j=0;j<75;j++){let x=(rnd()-.5)*R*1.8,y=(rnd()-.5)*R*1.8;if(Math.hypot(x,y)<R*.84)rect(mx+x,my+y,rnd()*6,2,pal[3]+'49')}
-for(let j=0;j<65;j++){
- let x=rnd()*W,y=(.2+rnd()*.42)*H;if(Math.abs(x-mx)<R*1.4&&y<my+R*.5)continue;
- let w=(.04+rnd()*.21)*H;for(let i=0;i<9;i++)rect(x+rnd()*w*.75,y+rnd()*w*.13,w*(.3+rnd()*.76),1+rnd()*3,pal[4]+'25')
-}
-function pine(x,y,h,col){rect(x,y-h,1,h,col);for(let i=1;i<h*.9;i++){let d=Math.round(i*(.13+rnd()*.15)*(1-.39*((i%6)/6)));rect(x-d,y-h+i,d*2+1,1,col)}}
-function terrain(layer,colors){let n=0;for(let x=0;x<W;x++){
-let d=(x-mx)/H;n=n*.86+(rnd()-.5)*2.8;
-let y=water-H*(.17-layer*.038+Math.min(Math.abs(d),.94)*.19+.05*Math.sin(d*12+layer*4)+.019*Math.cos(d*31+layer)+.013*Math.sin(d*54))+n;
-y+=H*.07*Math.cos(d*4);
-rect(x,y,1,water-y+1,colors[layer]);
-if(layer>1&&rnd()<.33)pine(x,y+2,(.008+.013*layer*rnd())*H,colors[layer])
-}}
-for(let l=0;l<5;l++)terrain(l,[pal[2]+'80',pal[1]+'85',theme===0?'#1a5074':'#433565',theme===0?'#123659':'#27224b','#101f3a']);
-grad(water,0,H,[pal[2],'#0b2547','#071323']);
-for(let i=0;i<W*2;i++){let x=rnd()*W,y=water+rnd()*(H-water);rect(x,y,1+rnd()*H*.063,1,rnd()<.52?'#020c2355':pal[3]+'41')}
-for(let j=0;j<H*.7;j++){let y=rnd()*H*.25;rect(mx+(rnd()-.5)*(R+y*.75)-6,water+y,rnd()*16+2,1,pal[5]+(rnd()>.65?'be':'66'))}
-const rock='#070f21',dark='#050b16';
-for(let x=0;x<W;x++){let d=(x-tx)/H, y=ty+Math.max(0,-d-.085)*H*1.25+Math.sin(d*28)*5+rnd()*2-Math.max(0,d-.15)*H*.64;
-if(d>-.174){rect(x,y,1,water-y+H*.055,rock);if(rnd()>.6)rect(x,y,1,rnd()*24,'#132642');if(d>.06&&rnd()>.68)pine(x,y+3,H*(.03+rnd()*.21),rock);if(d<-.07&&rnd()>.7)pine(x,y+4,H*rnd()*.066,rock)}
-}
-c.save();c.translate(tx,ty);c.scale(H/300,H/300);
-const lit='#ffcc72';
-for(let i=0;i<62;i++){let w=7+Math.floor(i/12);rect(-w,i-58,w*2,1,rock);rect(-w,i-58,3,1,'#38506a');if(i>15&&i<24)rect(-w,i-58,w*2,1,'#7c3851')}
-rect(-13,-61,26,4,dark);rect(-9,-75,18,15,rock);rect(-7,-73,14,11,lit);
-for(let x of [-4,3])rect(x,-73,1,11,'#7d543a');
-for(let j=0;j<10;j++)rect(-j,-85+j,2*j+1,1,rock);
-rect(-12,-76,24,2,rock);rect(0,-94,1,11,rock);rect(0,-94,1,2,'#ff9264');
-for(let x=-12;x<=12;x+=4)rect(x,-65,1,5,rock);rect(-12,-65,25,1,rock);
-for(let y of [-48,-27,-11])rect(-4,y,3,5,lit);
-rect(9,-13,22,18,dark);for(let i=0;i<9;i++)rect(13-i,-22+i,12+2*i,1,rock);
-for(let x=13;x<30;x+=6)rect(x,-10,3,5,lit);
-for(let i=0;i<112;i++)rect(-9-i,-69-i*.095,1,3+i*.19,'rgba(255,225,137,'+(.31*(1-i/112))+')');
-light(0,-68,34,'#ffb538ac');rect(-3,-71,6,7,'#fffbd3');light(19,-7,17,'#ff944b75');c.restore();
-for(let x=0;x<W;x++){let d=(x-mx)/H,y=H*(.932+.053*Math.cos(d*6)-.26*Math.min(Math.abs(d),1)+.019*Math.sin(d*26))+rnd()*4;
-rect(x,y,1,H,dark);if((d<-.48||d>.54)&&rnd()<.12)pine(x,y+5,H*(.045+rnd()*.29),dark)}
-for(let i=0;i<90;i++){let x=rnd()*W,y=H*(.63+rnd()*.36);if(Math.abs(x-mx)>H*.26){rect(x,y,1,1,'#ffd892');light(x,y,4,'#ffa34277')}}
-}
-function art(canvas,i,small){
- if(i===0||!small)landscape(canvas,i,small);
- if(!small||!i)return;
- const c=canvas.getContext('2d'),w=canvas.width=332,h=canvas.height=180;
- let g=c.createLinearGradient(0,0,300,160);
- const colors=i===1?['#321c53','#cb5066','#ffac6f']:['#121744','#4d46ad','#a081ef'];
- colors.forEach((v,j)=>g.addColorStop(j/2,v));c.fillStyle=g;c.fillRect(0,0,w,h);
- c.translate(w/2,h/2);c.rotate(i===1?-.16:.15);
- for(let j=-300;j<=300;j+=18){c.fillStyle='#ffffff18';c.fillRect(j,-200,1,400);c.fillRect(-300,j,600,1)}
- c.shadowColor='#15112ca8';c.shadowBlur=22;c.shadowOffsetY=9;c.fillStyle='#151229';c.beginPath();c.roundRect(-46,-46,92,92,22);c.fill();c.shadowColor='transparent';
- if(i===1){['#ff6f74','#ffb562','#78fbe0','#9378ff'].forEach((col,n)=>{c.fillStyle=col;c.fillRect(-25+n%2*27,-25+(n>>1)*27,23,23)})}
- else {c.strokeStyle='#b5a6ff';c.lineWidth=6;c.beginPath();c.arc(0,0,26,-1.57,3.62);c.stroke();c.fillStyle='#e3deff';c.fillRect(-3,-12,6,23);c.fillRect(7,-12,6,23)}
-}
-const filters=['projects','games','apps','videos'];
-const category=()=>Math.max(0,filters.indexOf(location.hash.slice(1)));
-let en=new URLSearchParams(location.search).get('lang')==='en',slide=0,filter=category(),cleanup=()=>{},L=(zh,eng)=>en?eng:zh;
-const names=['Nightfall','Pixel Lab','Orbit'];
-function desc(i){return [L('沿着月光照亮的海岸飞行，避开礁石，收集 10 颗星，点亮远方的灯塔。','Fly along the coast at dusk. Collect starlight and dodge the rocks ahead.'),L('在 16 × 16 的画布上画出像素角色，导出透明背景的 PNG。','Draw a character on a 16 × 16 grid and export a transparent PNG.'),L('选一段专注时间，让倒计时陪你完成下一件小事。','Choose a focus interval and make time for your next small task.')][i]}
-function title(i){return i?L('网页应用','Web app'):L('网页游戏','Web game')}
-function action(i){return i?L('打开应用','Open app'):L('立即试玩','Play now')}
-function showSlide(i){
- slide=(i+3)%3;
- $('.label').textContent=slide?'FEATURED APP':'FEATURED GAME';$('h1').textContent=names[slide];$('.inner p').textContent=desc(slide);
- $('#launch').innerHTML=icon(slide?'arrow':'play')+action(slide);
- $('#more').textContent=L('项目详情','Details');
- $('.pager span').textContent='0'+(slide+1)+' / 03';
- $$('.steps button').forEach((b,j)=>{b.classList.toggle('active',j===slide);b.setAttribute('aria-pressed',j===slide)});
- art($('#sky'),slide,false)
-}
-function videoCard(){
- const card=document.createElement('a');
- card.href='videos/github-101/'+(location.protocol==='file:'?'index.html':'')+(en?'?lang=en':'');
- card.className='card video-card';
- card.innerHTML='<div class="cover video-art"><span class="chip">'+icon('play')+L('视频','Video')+'</span><time datetime="PT10M">10:00</time></div>'
-   +'<div class="desc"><div class="row"><h3>'+L('GitHub 入门课','GitHub 101')+'</h3>'+icon('arrow')+'</div>'
-   +'<p>'+L('从游戏存档到发布网站，10 分钟学会用 GitHub 管理项目。','Learn to track changes and publish a site. In Mandarin with Chinese captions.')+'</p>'
-   +'<span class="btn primary">'+icon('play')+L('观看视频','Watch video')+'</span></div>';
- return card
-}
-function highlightNav(){
- const key=['#log','#about','#top'].includes(location.hash)?location.hash.slice(1):filter===3?'videos':filter?'projects':location.hash.slice(1)||'top';
- $$('nav a[href^="#"]').forEach(a=>{
-  if(a.hash==='#'+key)a.setAttribute('aria-current','location');
-  else a.removeAttribute('aria-current')
- })
-}
-function cards(){
- $('.filters').replaceChildren();$('.grid').replaceChildren();
- const grid=$('.grid');
- grid.classList.toggle('all-projects',filter===0);
- grid.classList.toggle('videos-only',filter===3);
- [L('全部','All'),L('游戏','Games'),L('应用','Apps'),L('视频','Videos')].forEach((v,i)=>{
-  const b=document.createElement('button');
-  b.textContent=v;
-  b.className=filter===i?'active':'';
-  b.setAttribute('aria-pressed',filter===i);
-  b.onclick=()=>{
-   filter=i;
-   history.replaceState(null,'','#'+filters[i]);
-   cards();
-   $$('.filters button')[i].focus({preventScroll:true})
-  };
-  $('.filters').append(b)
- });
- highlightNav();
- names.forEach((v,i)=>{
- if(filter&&filter!==(i?2:1))return;
- let b=document.createElement('button');b.className='card';b.innerHTML='<div class="cover"><canvas></canvas><span class="chip">'+icon(i?'app':'game')+title(i)+'</span></div><div class="desc"><div class="row"><h3>'+v+'</h3>'+icon('arrow')+'</div><p>'+desc(i)+'</p></div>';$('.grid').append(b);art(b.querySelector('canvas'),i,true);b.onclick=()=>details(i)
- })
- if(filter===0||filter===3)grid.append(videoCard())
-}
-window.addEventListener('hashchange',()=>{
- if(filters.includes(location.hash.slice(1))||location.hash==='#top'||!location.hash){
-  filter=category();
-  cards()
- }
- highlightNav()
-});
-function page(){
- document.documentElement.lang=en?'en':'zh-CN';
- $('nav').innerHTML=['top','projects','videos','log','about'].map((id,i)=>'<a href="#'+id+'">'+L(['首页','作品','视频','开发日志','关于'],['Home','Projects','Videos','Devlog','About'])[i]+'</a>').join('');
- const portfolio=document.createElement('a');
- portfolio.className='site-link';
- portfolio.href=location.protocol==='https:'?'https://yangjingtian.com/':'http://yangjingtian.com/';
- portfolio.textContent=L('个人主页','Portfolio')+' ↗';
- $('nav').append(portfolio);
- $('#lang').innerHTML=icon('globe')+L('EN','中文');$('#lang').ariaLabel=L('Switch to English','切换中文');
- $('#prev').innerHTML=icon('prev');$('#next').innerHTML=icon('next');$('#prev').ariaLabel=L('上一项','Previous');$('#next').ariaLabel=L('下一项','Next');
- $('#projects h2').textContent=L('探索作品','Explore projects');$('#close').ariaLabel=L('关闭','Close');
- $('.steps').innerHTML=names.map(v=>'<button aria-label="'+v+'"></button>').join('');
- $$('.steps button').forEach((b,j)=>b.onclick=()=>showSlide(j));showSlide(slide);cards();
- const notes=[
- [L('Nightfall 的夜色是怎样画出来的？','Drawing the coast of Nightfall'),L('远山、松林和灯塔各自占一层。山脊由几组波形叠加生成，越近的树影颜色越深。月光在海面上被拆成许多短短的横线，最后再把小画布放大，保留像素边缘。','The ridge combines several waves. Layers of pine silhouettes get darker as they approach the viewer. Short horizontal strokes scatter the moonlight across the sea, and scaling a small canvas keeps the pixel edges sharp.')],
- [L('Pixel Lab 为什么只用 16 × 16 的画布？','Why Pixel Lab starts with 16 × 16'),L('只有 256 个格子时，一个像素就能改变表情。试试先画一个笑脸，再把一只眼睛往上移动一格。导出时每个格子放大到 32 像素，留空的部分保持透明。','One pixel can change an expression. Draw a smile and move one eye up a square. On export each square becomes 32 pixels wide, while untouched areas stay transparent.')]];
- $('#log').innerHTML='<h2>'+L('开发日志','Devlog')+'</h2>'+notes.map(([t],j)=>'<button class="log row"><time>NOTE / 0'+(2-j)+'</time><b>'+t+'</b>'+icon('arrow')+'</button>').join('');
- $$('.log').forEach((b,i)=>b.onclick=()=>openBox(notes[i][0],'<p>'+notes[i][1]+'</p>'));
- $('#about').innerHTML='<h2>'+L('关于 w0nderful','About w0nderful')+'</h2><p>'+L('这里是我的独立开发空间。我在这里做小游戏、写实用工具，也用视频和开发日志记录制作过程。这个 Beta 版本里的作品都可以在浏览器里直接体验。','My space for indie games, small tools, tutorials and devlogs. Everything in this beta runs right in your browser.')+'</p>';
- $('footer .brand').innerHTML=$('header .brand').innerHTML;$('#back').textContent=L('返回顶部 ↑','Back to top ↑')
-}
-function openBox(t,html){cleanup();cleanup=()=>{};$('#heading').textContent=t;box.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
-dlg.onclose=()=>{cleanup();cleanup=()=>{};box.replaceChildren()};$('#close').onclick=()=>dlg.close();
-dlg.onclick=e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}};
-function details(i){openBox(names[i],'<div class="cover"><canvas></canvas></div><div class="tags">'+title(i)+' / BETA 01</div><p>'+desc(i)+'</p><p>'+[L('用方向键或拖动飞船，收集 10 颗星即可抵达灯塔。','Use arrow keys or drag to collect 10 stars and reach the lighthouse.'),L('支持触屏绘制和 512 × 512 PNG 导出。关闭画板前请先导出作品。','Touch drawing and 512 × 512 PNG export. Export your work before closing.'),L('支持 5、15 和 25 分钟专注时段。关闭计时窗口会结束本轮。','Pick a 5, 15 or 25 minute session. Closing the timer ends the session.')][i]+'</p><button class="btn primary">'+action(i)+'</button>');art($('#content canvas'),i,true);$('#content button').onclick=()=>run(i)}
-function run(i){[fly,paint,clock][i]()}
-function fly(){
- openBox('Nightfall','<div class="row"><span class="mono" id="score">★ 0 / 10</span><button id="pause"></button></div><canvas id="play" width="480" height="285"></canvas><p id="hint">'+L('按 ↑ ↓ 或拖动飞船。收集 10 颗星，避开红色礁石。','Move with ↑ ↓ or drag. Collect 10 stars and avoid red rocks.')+'</p><button class="btn primary" id="start">'+L('开始游戏','Start game')+'</button>');
- const cv=$('#play'),c=cv.getContext('2d'),bg=document.createElement('canvas');bg.width=480;bg.height=285;landscape(bg);
- let y=142,goal=y,things=[],n=0,playing=false,frame,last=0,keys={},next=0,count=0;
- const key=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();keys[e.key]=e.type==='keydown'}};
- window.addEventListener('keydown',key);window.addEventListener('keyup',key);
- cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);move(e)};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))move(e)};
- function move(e){let r=cv.getBoundingClientRect();goal=(e.clientY-r.top)*285/r.height}
- function draw(){c.drawImage(bg,0,0,480,285);c.fillStyle='#03112675';c.fillRect(0,0,480,285);
- for(let o of things){c.fillStyle=o.star?'#ffeb84':'#ff635d';c.font='bold 25px Arial';c.textAlign='center';c.fillText(o.star?'★':'◆',o.x,o.y+8)}
- c.fillStyle='#ffb04a';c.fillRect(34,y-2,14,4);c.fillStyle='#8affec';c.beginPath();c.moveTo(42,y-10);c.lineTo(70,y);c.lineTo(42,y+10);c.lineTo(47,y);c.fill();c.fillStyle='#fff';c.fillRect(49,y-2,10,4)}
- function stop(){playing=false;cancelAnimationFrame(frame);$('#pause').textContent='';$('#start').hidden=false;$('#start').style.display='flex';$('#start').textContent=L('重新开始','Restart')}
- function tick(t){let dt=Math.min(.04,(t-last)/1000);last=t;if(keys.ArrowDown||keys.ArrowUp)goal=y+((keys.ArrowDown?1:0)-(keys.ArrowUp?1:0))*dt*250;
- y+=Math.max(-dt*285,Math.min(dt*285,goal-y));y=Math.min(272,Math.max(13,y));next-=dt;
- if(next<=0){things.push({x:495,y:30+Math.random()*224,star:count++%2===0});next=1.12}
- for(let o of things){o.x-=dt*(118+n*5);if(Math.hypot(o.x-54,o.y-y)<20){if(!o.star){stop();$('#hint').textContent=L('撞到礁石了，再来一次吧。','You hit a rock. Try again!');return}o.x=-50;$('#score').textContent='★ '+(++n)+' / 10';if(n===10){stop();$('#hint').textContent=L('抵达灯塔！你收集了全部星光。','Lighthouse reached! All stars collected.');return}}}
- things=things.filter(o=>o.x>-20);draw();frame=requestAnimationFrame(tick)}
- function resume(){last=performance.now();playing=true;$('#pause').textContent=L('暂停','Pause');frame=requestAnimationFrame(tick)}
- $('#pause').onclick=()=>{if(playing){playing=false;cancelAnimationFrame(frame);$('#pause').textContent=L('继续','Resume')}else resume()};
- let original=$('#hint').textContent;$('#start').onclick=()=>{y=goal=142;count=n=next=0;things=[];$('#score').textContent='★ 0 / 10';$('#hint').textContent=original;$('#start').style.display='none';resume()};draw();
- cleanup=()=>{cancelAnimationFrame(frame);window.removeEventListener('keydown',key);window.removeEventListener('keyup',key)}
-}
-function paint(){
- openBox('Pixel Lab','<canvas id="paint" width="320" height="320"></canvas><div class="toolbar" id="colors"></div><div class="toolbar"><button id="erase">'+L('橡皮','Erase')+'</button><button id="undo">'+L('撤销','Undo')+'</button><button id="export">'+L('导出 PNG','Export PNG')+'</button></div><p>'+L('关闭前请先导出作品。','Export your drawing before closing.')+'</p>');
- let cv=$('#paint'),c=cv.getContext('2d'),data=Array(256).fill(''),stack=[],color='#101624';
- function redraw(){data.forEach((col,i)=>{c.fillStyle=col||((i+Math.floor(i/16))%2?'#cbd4e1':'#eef2fb');c.fillRect(i%16*20,Math.floor(i/16)*20,20,20)})}
- function select(b,k){$$('#colors button,#erase').forEach(t=>t.classList.toggle('selected',t===b));color=k;$('#erase').style.color=k?'':'#7af5df'}
- for(let col of [color,'#ff5858','#ffb647','#faf16c','#5edf9e','#339aff','#985fea','#ffffff']){let b=document.createElement('button');b.className='swatch';b.style.background=col;b.ariaLabel=col;b.onclick=()=>select(b,col);$('#colors').append(b)}
- $('#colors button').click();$('#erase').onclick=()=>select($('#erase'),'');$('#undo').onclick=()=>{data=stack.pop()||data;redraw()};
- function dot(e){let r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*16),y=Math.floor((e.clientY-r.top)/r.height*16);if(x>=0&&x<16&&y>=0&&y<16){data[y*16+x]=color;redraw()}}
- cv.onpointerdown=e=>{stack.push(data.slice());if(stack.length>100)stack.shift();cv.setPointerCapture(e.pointerId);dot(e)};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))dot(e)};
- $('#export').onclick=()=>{let a=document.createElement('a'),out=document.createElement('canvas');out.width=out.height=512;let d=out.getContext('2d');data.forEach((col,i)=>{if(col){d.fillStyle=col;d.fillRect(i%16*32,Math.floor(i/16)*32,32,32)}});a.href=out.toDataURL();a.download='pixel-lab.png';a.click()};redraw()
-}
-function clock(){
- openBox('Orbit','<div class="center"><select id="len">'+[5,15,25].map(m=>'<option value="'+m+'">'+m+L(' 分钟',' minutes')+'</option>').join('')+'</select><div id="clock"></div><button id="go" class="btn primary"></button><button id="reset">'+L('重置','Reset')+'</button><p>'+L('关闭窗口会结束计时。','Closing this window ends the timer.')+'</p></div>');
- let end=0,left;function display(){if(end)left=Math.max(0,end-Date.now());let s=Math.ceil(left/1000);if(!s)end=0;$('#clock').textContent=[Math.floor(s/60),s%60].map(t=>String(t).padStart(2,'0')).join(':');$('#go').textContent=end?L('暂停','Pause'):!s?L('完成，再来一轮','Done · Restart'):L('开始','Start')}
- function reset(){end=0;left=Number($('#len').value)*60000;display()}
- $('#reset').onclick=$('#len').onchange=reset;$('#go').onclick=()=>{display();if(!left)reset();end=end?0:Date.now()+left;display()};reset();let id=setInterval(display,250);cleanup=()=>clearInterval(id)
-}
-$('#lang').onclick=()=>{
- en=!en;
- const url=new URL(location.href);
- if(en)url.searchParams.set('lang','en');else url.searchParams.delete('lang');
- history.replaceState(null,'',url);
- page()
-};$('#next').onclick=()=>showSlide(slide+1);$('#prev').onclick=()=>showSlide(slide-1);$('#launch').onclick=()=>run(slide);$('#more').onclick=()=>details(slide);
-for(let i=0;i<19;i++){let s=document.createElement('i');s.className='spark';s.style.cssText='left:'+(38+Math.random()*59)+'%;top:'+Math.random()*44+'%;animation-delay:-'+Math.random()*4+'s';$('.stars').append(s)}
-page();let resize;window.onresize=()=>{clearTimeout(resize);resize=setTimeout(()=>showSlide(slide),100)}
-</script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在 w0nderful 试玩泡泡大作战、Nightfall，使用 Pixel Lab 和 Orbit，或观看中文 GitHub 入门课。">
+  <title>w0nderful — Games, Apps &amp; Videos</title>
+  <link rel="icon" href="assets/w.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/projects.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+<main id="app">
+ <section id="show" data-id="0" aria-label="精选作品" aria-roledescription="轮播">
+ <div class="backdrop" aria-hidden="true">
+ <div class="panel p0 on">
+ <img class="moon" src="assets/moon.svg" alt="">
+ <span class="air"><svg viewBox="0 0 620 210"><path d="M178 73 C252 112 349 133 375 66 C398 5 302 5 312 70 Q324 163 620 182"/></svg><img src="assets/biplane.svg" alt=""></span>
+ <img class="harbor" src="assets/harbor.svg" alt="">
+ <img class="pine" src="assets/pine.svg" alt="">
+ <span class="beacon"><img src="assets/beacon.svg" alt=""></span>
+ </div><div class="panel p1"><div class="bits"></div><img src="assets/duck-sprite.svg" alt=""></div>
+ <div class="panel p2"><i></i><b></b></div>
+ <div class="panel p3"><svg viewBox="0 0 1200 710" preserveAspectRatio="xMidYMid slice"><g opacity=".45"><path d="M-12 590H1210 M-12 155H264Q320 155 320 214V530Q320 590 385 590 M940 590Q1002 590 1002 520V417Q1002 365 1055 365H1220 M-12 370H120Q182 370 182 428V535Q182 590 245 590 M780 -20V73Q780 134 845 134H1235"/><circle cx="165" cy="155" r="17"/><circle cx="320" cy="396" r="17"/><circle cx="800" cy="590" r="17"/><circle cx="994" cy="134" r="17"/><circle cx="1100" cy="365" r="17"/><circle cx="530" cy="590" r="17"/></g></svg>
+ <svg class="tree" viewBox="0 0 420 212">
+ <path d="M-15 158H437 M55 158 Q94 158 94 119V93Q94 54 133 54H253Q290 54 290 92V120Q290 158 328 158M204 54Q233 54 233 26V17"/>
+ <circle cx="55" cy="158" r="10"/><circle cx="166" cy="54" r="10"/><circle cx="233" cy="17" r="9"/><circle cx="196" cy="158" r="10"/><circle cx="328" cy="158" r="10"/></svg></div>
+
+ <div class="panel p4">
+   <img src="assets/bubble.svg" alt="" class="purple">
+   <img src="assets/bubble.svg" alt="" class="green">
+   <img src="assets/bubble.svg" alt="" class="pink">
+   <i></i><i></i><i></i><i></i><i></i><i></i>
+ </div>
+ <div class="dust"></div></div>
+ <h1><a class="mast" href="#works"><svg class="wmark" viewBox="0 0 164 156" aria-hidden="true">
+<g transform="rotate(-6 82 78)">
+<path fill="currentColor" d="M82 0C101 0 105 19 116 20C135 19 150 25 148 48C146 59 164 62 164 78C164 96 147 98 147 111C148 135 130 140 114 137C102 135 101 156 82 156S61 135 49 137C33 140 15 135 17 111C17 98 0 96 0 78C0 62 18 59 16 48C14 25 29 19 48 20C59 19 63 0 82 0Z"/>
+<path fill="#10152a" d="M24 51 Q37 45 53 48L61 86 73 49Q82 46 94 49L104 86 114 49Q133 46 141 53L119 111Q105 115 93 112L82 83 72 112Q60 115 46 111Z"/>
+<path class="blink" d="M69 30q1-7 5-7t4 7q0 8-5 8t-4-8m15 0q1-7 5-7t4 7q0 8-5 8t-4-8" fill="#10152a"/>
+<path d="M76 123q6 7 13 0" fill="none" stroke="#10152a" stroke-width="4" stroke-linecap="round"/></g></svg><span>w0nderful</span></a></h1>
+ <div class="billboard" aria-live="polite" aria-atomic="true"></div>
+ <div class="pager">
+   <button id="earlier" aria-label="上一个作品"></button>
+   <div class="indicators"></div>
+   <button id="later" aria-label="下一个作品"></button>
+ </div>
+ <a href="#works" class="scroll">所有作品 ↓</a>
+ </section>
+ <section id="works">
+   <span class="anchor" id="projects"></span><span class="anchor" id="games"></span>
+   <span class="anchor" id="apps"></span><span class="anchor" id="videos"></span>
+   <h2></h2>
+   <div class="filters" role="group" aria-label="作品分类"></div>
+   <div class="gallery"></div>
+   <noscript><a href="games/blob-arena/">泡泡大作战 Beta</a> · <a href="videos/github-101/">GitHub 入门课</a></noscript>
+ </section>
+</main>
+<footer id="about">
+ <h2></h2>
+ <div class="footlinks">
+   <button id="log"></button>
+   <button id="info"></button>
+   <a class="portfolio" href="http://yangjingtian.com/" target="_blank" rel="noopener"></a>
+   <button id="language" data-lang></button>
+ </div>
+ <a class="return" href="#top"></a>
+</footer>
+<dialog aria-labelledby="heading">
+ <div class="row"><h2 id="heading"></h2><button id="close" aria-label="关闭"></button></div>
+ <div id="content"></div>
+</dialog>
+</body>
+</html>

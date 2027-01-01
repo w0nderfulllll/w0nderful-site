@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>泡泡大作战 Beta · w0nderful</title>
+  <meta name="description" content="90 秒人机对战，吃彩豆、躲开大球，分裂出击。在浏览器里直接试玩泡泡大作战 Beta。">
+  <link rel="icon" href="../../assets/bubble.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas aria-label="泡泡竞技场"></canvas>
+  <header>
+    <a id="home" href="../../#games" aria-label="返回 w0nderful 游戏">←</a>
+    <span id="title">泡泡大作战</span>
+    <span class="beta">Beta</span>
+  </header>
+  <time>01:30</time>
+  <aside><strong>🏆　排行榜</strong><div id="rank"></div></aside>
+  <button id="pause" hidden aria-label="暂停">Ⅱ</button>
+  <article><span id="label">我的质量</span><div id="mass"></div><div id="count"></div></article>
+  <button id="split" hidden>空格 · 分裂</button>
+  <section>
+    <h1></h1><p></p><button id="go">▶　开始游戏</button>
+    <footer>人机练习 v0.4.2　·　鼠标、WASD、方向键或触屏拖动</footer>
+  </section>
+  <script src="world.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
